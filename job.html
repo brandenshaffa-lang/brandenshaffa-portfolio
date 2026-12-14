@@ -65,18 +65,18 @@
         <p><strong>Description:</strong> A browser game where students make everyday decisions (move-in, move-out, a Sunday) and see how each choice affects sustainability. It is built with vanilla JavaScript, HTML, and CSS, and the story is stored in a JSON file so the team and the Office of Sustainability can change content without touching the game code.</p>
         <p><strong>My contribution:</strong> I designed and coded the intial scoring system, wrote the consequence messages for the move-in and move-out scenarios, and implemented background photos for each day-type.</p>
         <dl class="soar">
-          <dt>Situation</dt><dd>Our team of four was building a choose-your-path game for the Office of Sustainability, with each person owning a different piece for each sprint: story, visuals, ending summaries, and scoring.</dd>
-          <dt>Obstacle</dt><dd>My scoring code had to work with code written by others and with branching paths of different lengths. When I connected it to the ending screen, the category didn't show because the ending screen was triggered too early by a placeholder block in a teammate's file.</dd>
-          <dt>Action</dt><dd>I traced the problem step by step, removed the placeholder trigger with my teammate's knowledge, and called the ending summary directly from the game logic when a path ended.</dd>
-          <dt>Result</dt><dd>The game now ends on the right screen and shows the player's sustainability category, and the scoring works for any branch the team adds.</dd>
+          <dt>Situation</dt><dd>Our team of four was building a choose-your-path game for the UST Office of Sustainability Initiatives, and we wanted each of its 20 scenarios to show a real campus photo instead of a generic background.</dd>
+          <dt>Obstacle</dt><dd>The game's four day types each had five scenarios, one scenario had no photo, and some photos put people's faces behind the question and choice boxes.</dd>
+          <dt>Action</dt><dd>I wrote the JavaScript that loads each scenario's own photo when it appears, falls back to the previous photo when one is missing, and lets individual photos be repositioned so faces stay visible.</dd>
+          <dt>Result</dt><dd>Every scenario now shows its own campus photo, so the game feels like St. Thomas and players recognize the places in each choice.</dd>
         </dl>
         <div class="failure">
           <h4>Failure &rarr; Learning &rarr; Change</h4>
-          <p><strong>What I was trying to do:</strong> Build the first-draft scoring system for Demo 1, where each choice was ranked and the total decided the result.</p>
-          <p><strong>What didn't go well:</strong> That version assumed every player answered the same number of questions in the same order. Once the team added branching, the totals weren't comparable between paths, so I had to rework it.</p>
-          <p><strong>What I learned and do differently now:</strong> I now ask how a feature will connect to the rest of the system before I build it. I rebuilt the scoring around low, mid, and high levels and an average instead of a total, which works for paths of any length, and I check with teammates early before locking in a design.</p>
+          <p><strong>What I was trying to do:</strong> Show a different background photo for each scenario in our game.</p>
+          <p><strong>What didn't go well:</strong> Every scenario loaded a blank white screen, and I spent hours convinced my JavaScript was wrong. I rechecked file names, paths, and capitalization, and even moved the project out of OneDrive, but nothing worked. The real cause was that our iPhone photos were HEIC files that had only been renamed to .jpg, so browsers couldn't display them.</p>
+          <p><strong>What I learned and do differently now:</strong> I had been debugging my own code because it was the part I controlled, and I skipped checking my inputs first. Now I verify the data, form a hypothesis I can test, and change one thing at a time. I converted the photos to true JPEGs, which also made them much smaller, and documented the steps for my teammates.</p>
         </div>
-        <div class="keywords"><span>JavaScript</span><span>JSON</span><span>scoring system</span><span>branching narrative</span><span>Git</span><span>teamwork</span><span>sustainability</span></div>
+        <div class="keywords"><span>JavaScript</span><span>JSON</span><span>scoring system</span><span>debugging</span><span>image optimization</span><span>Git</span><span>teamwork</span><span>sustainability</span></div>
       </article>
 
       <!-- 2. A* GAME -->
